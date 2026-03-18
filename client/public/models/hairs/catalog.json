@@ -1,0 +1,102 @@
+{
+  "hairs": [
+    {
+      "id": "anime_short",
+      "file": "anime_style_short_hair.glb",
+      "name": "Anime Style Short Hair",
+      "nameZh": "动漫风短发",
+      "tags": ["anime", "short", "stylized", "spiky"]
+    },
+    {
+      "id": "hair100",
+      "file": "hair100.glb",
+      "name": "Short Cropped Hair",
+      "nameZh": "短寸头",
+      "tags": ["short", "cropped", "neat", "male"]
+    },
+    {
+      "id": "hair101",
+      "file": "hair101.glb",
+      "name": "Long Ponytail with Tie",
+      "nameZh": "长马尾辫",
+      "tags": ["long", "ponytail", "tied", "female"]
+    },
+    {
+      "id": "hair102",
+      "file": "hair102.glb",
+      "name": "Medium Wavy Hair",
+      "nameZh": "中长卷发",
+      "tags": ["medium", "wavy", "curly", "female"]
+    },
+    {
+      "id": "hair103",
+      "file": "hair103.glb",
+      "name": "Short Bob Cut",
+      "nameZh": "短波波头",
+      "tags": ["short", "bob", "neat", "female"]
+    },
+    {
+      "id": "hair104",
+      "file": "hair104.glb",
+      "name": "Long Flowing Hair",
+      "nameZh": "长直发",
+      "tags": ["long", "straight", "flowing", "female"]
+    },
+    {
+      "id": "hair105",
+      "file": "hair105.glb",
+      "name": "Medium Hair with Tie",
+      "nameZh": "中发扎带",
+      "tags": ["medium", "tied", "casual", "female"]
+    },
+    {
+      "id": "hair106",
+      "file": "hair106.glb",
+      "name": "Short Layered Cut",
+      "nameZh": "短层次剪裁",
+      "tags": ["short", "layered", "textured", "unisex"]
+    },
+    {
+      "id": "hair107",
+      "file": "hair107.glb",
+      "name": "Long Braided Hair with Tie",
+      "nameZh": "长编发辫子",
+      "tags": ["long", "braided", "braid", "tied", "female"]
+    },
+    {
+      "id": "hair108",
+      "file": "hair108.glb",
+      "name": "Long Hair with Headband",
+      "nameZh": "长发配发带",
+      "tags": ["long", "headband", "elegant", "female"]
+    },
+    {
+      "id": "hair109",
+      "file": "hair109.glb",
+      "name": "Medium Curly Hair",
+      "nameZh": "中长卷发蓬松",
+      "tags": ["medium", "curly", "voluminous", "female"]
+    },
+    {
+      "id": "hair110",
+      "file": "hair110.glb",
+      "name": "Long Thick Wavy Hair",
+      "nameZh": "长厚波浪发",
+      "tags": ["long", "thick", "wavy", "voluminous", "female"]
+    },
+    {
+      "id": "hair111",
+      "file": "hair111.glb",
+      "name": "Braided Updo with Beads",
+      "nameZh": "编发盘发配珠饰",
+      "tags": ["braided", "updo", "beads", "decorative", "female"]
+    },
+    {
+      "id": "hair112",
+      "file": "hair112.glb",
+      "name": "Long Hair with Band",
+      "nameZh": "长发配发箍",
+      "tags": ["long", "band", "straight", "female"]
+    }
+  ]
+}

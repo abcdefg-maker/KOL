@@ -9,10 +9,12 @@
   },
   "type": "commonjs",
   "dependencies": {
+    "@google/genai": "^1.46.0",
     "adm-zip": "^0.5.16",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "obj2gltf": "^3.2.0"
+    "obj2gltf": "^3.2.0",
+    "openai": "^6.32.0"
   },
   "devDependencies": {
     "@types/adm-zip": "^0.5.7",

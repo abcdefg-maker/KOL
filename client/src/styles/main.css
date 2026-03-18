@@ -233,6 +233,36 @@ html, body {
   transition: width 0.3s;
 }
 
+/* 发型快速选择网格 */
+.hair-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(4px, 0.5vw, 6px);
+  margin-top: clamp(4px, 0.6vh, 8px);
+  max-height: clamp(120px, 18vh, 200px);
+  overflow-y: auto;
+}
+
+.hair-grid-item {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: clamp(4px, 0.5vw, 6px);
+  padding: clamp(6px, 0.6vw, 10px) clamp(4px, 0.4vw, 6px);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hair-grid-item:hover {
+  border-color: rgba(140, 140, 255, 0.5);
+  background: rgba(140, 140, 255, 0.1);
+}
+
+.hair-grid-item .hair-name {
+  font-size: clamp(11px, 1.1vw, 13px);
+  color: #ccc;
+  display: block;
+}
+
 /* 配件列表 */
 .accessory-list {
   margin-top: clamp(6px, 1vh, 12px);

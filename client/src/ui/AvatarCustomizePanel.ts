@@ -1,6 +1,15 @@
 import * as THREE from 'three';
 import type { AccessoryManager } from '../avatar/AccessoryManager';
+import type { AvatarCustomizer } from '../avatar/AvatarCustomizer';
 import type { EventBus } from '../core/EventBus';
+
+interface HairCatalogItem {
+  id: string;
+  file: string;
+  name: string;
+  nameZh: string;
+  tags: string[];
+}
 
 const CATEGORIES = [
   { id: 'hair', label: '头发' },
@@ -13,11 +22,19 @@ const CATEGORIES = [
 export class AvatarCustomizePanel {
   private el: HTMLDivElement;
   private accessoryManager: AccessoryManager;
+  private avatarCustomizer: AvatarCustomizer;
   private eventBus: EventBus;
   private visible = false;
+  private hairCatalog: HairCatalogItem[] = [];
 
-  constructor(parent: HTMLElement, accessoryManager: AccessoryManager, eventBus: EventBus) {
+  constructor(
+    parent: HTMLElement,
+    accessoryManager: AccessoryManager,
+    avatarCustomizer: AvatarCustomizer,
+    eventBus: EventBus
+  ) {
     this.accessoryManager = accessoryManager;
+    this.avatarCustomizer = avatarCustomizer;
     this.eventBus = eventBus;
 
     this.el = document.createElement('div');
@@ -28,25 +45,25 @@ export class AvatarCustomizePanel {
 
     this.bindEvents();
     this.listenEvents();
+    this.loadHairCatalog();
   }
 
   private buildHTML(): string {
-    const categoryOptions = CATEGORIES.map(
-      c => `<option value="${c.id}">${c.label}</option>`
-    ).join('');
-
     return `
-      <h3>角色定制</h3>
+      <h3>AI 角色定制</h3>
 
-      <label>配件类别</label>
-      <select id="acc-category">${categoryOptions}</select>
+      <label>描述你想要的外观</label>
+      <textarea id="acc-prompt" rows="3" placeholder="例如：红色长卷发，蓝色卫衣配黑色裤子"></textarea>
 
-      <label>描述（如：红色长卷发）</label>
-      <textarea id="acc-prompt" rows="2" placeholder="输入配件描述..."></textarea>
-
-      <button id="acc-generate">生成配件</button>
+      <button id="acc-generate">AI 定制</button>
 
       <div id="acc-status" style="margin-top:8px;font-size:12px;color:#888;"></div>
+      <div id="acc-interpretation" style="margin-top:4px;font-size:12px;color:#4a9eff;display:none;"></div>
+
+      <div id="hair-quick-select" style="margin-top:16px;">
+        <h3>快速选择发型</h3>
+        <div id="hair-grid" class="hair-grid"></div>
+      </div>
 
       <div class="accessory-list" id="acc-list">
         <h3 style="margin-top:16px;">已装备</h3>
@@ -81,7 +98,7 @@ export class AvatarCustomizePanel {
     const genBtn = this.el.querySelector('#acc-generate') as HTMLButtonElement;
     const saveBtn = this.el.querySelector('#acc-save') as HTMLButtonElement;
 
-    genBtn.addEventListener('click', () => this.onGenerate());
+    genBtn.addEventListener('click', () => this.onAICustomize());
     saveBtn.addEventListener('click', () => this.accessoryManager.saveConfig());
 
     // 微调滑条
@@ -93,43 +110,111 @@ export class AvatarCustomizePanel {
   }
 
   private listenEvents() {
-    this.eventBus.on('accessory:generating', () => {
-      this.setStatus('正在生成配件...');
+    this.eventBus.on('customize:start', () => {
+      this.setStatus('AI 正在分析你的需求...');
       this.setGenerateEnabled(false);
     });
 
-    this.eventBus.on('accessory:progress', () => {
-      this.setStatus('生成中，请稍候...');
-    });
-
-    this.eventBus.on('accessory:generated', () => {
-      this.setStatus('生成完成！');
+    this.eventBus.on('customize:done', (result: any) => {
+      this.setStatus('定制完成！');
       this.setGenerateEnabled(true);
+      if (result.interpretation) {
+        const interpEl = this.el.querySelector('#acc-interpretation') as HTMLElement;
+        interpEl.textContent = `AI 理解: ${result.interpretation}`;
+        interpEl.style.display = 'block';
+      }
       this.refreshList();
     });
 
+    this.eventBus.on('customize:error', (data: any) => {
+      this.setStatus(`定制失败: ${data.error}`);
+      this.setGenerateEnabled(true);
+    });
+
+    // Texture generation events
+    this.eventBus.on('texture:generating', () => {
+      this.setStatus('正在生成衣服纹理（预计 10 秒）...');
+    });
+
+    this.eventBus.on('texture:done', () => {
+      this.setStatus('纹理生成完成！');
+    });
+
+    this.eventBus.on('texture:failed', () => {
+      this.setStatus('纹理生成失败，已使用纯色方案');
+    });
+
+    // Legacy events for direct equip/unequip
     this.eventBus.on('accessory:equipped', () => this.refreshList());
     this.eventBus.on('accessory:unequipped', () => this.refreshList());
   }
 
-  private async onGenerate() {
-    const category = (this.el.querySelector('#acc-category') as HTMLSelectElement).value;
+  private async onAICustomize() {
     const prompt = (this.el.querySelector('#acc-prompt') as HTMLTextAreaElement).value.trim();
     if (!prompt) {
-      this.setStatus('请输入配件描述');
+      this.setStatus('请输入角色外观描述');
       return;
     }
 
     try {
-      await this.accessoryManager.generateAccessory(prompt, category);
+      await this.avatarCustomizer.customize(prompt);
     } catch (err: any) {
-      this.setStatus(`生成失败: ${err.message}`);
+      this.setStatus(`定制失败: ${err.message}`);
       this.setGenerateEnabled(true);
     }
   }
 
+  private async loadHairCatalog() {
+    try {
+      const res = await fetch('/api/avatar/hair-catalog');
+      if (res.ok) {
+        this.hairCatalog = await res.json();
+      } else {
+        // Fallback: load catalog.json directly
+        const res2 = await fetch('/models/hairs/catalog.json');
+        if (res2.ok) {
+          const data = await res2.json();
+          this.hairCatalog = data.hairs || [];
+        }
+      }
+      this.renderHairGrid();
+    } catch {
+      // Silently fail, hair grid just won't show
+    }
+  }
+
+  private renderHairGrid() {
+    const grid = this.el.querySelector('#hair-grid') as HTMLDivElement;
+    if (!grid || this.hairCatalog.length === 0) return;
+
+    grid.innerHTML = '';
+    for (const hair of this.hairCatalog) {
+      const item = document.createElement('div');
+      item.className = 'hair-grid-item';
+      item.title = hair.nameZh;
+      item.innerHTML = `<span class="hair-name">${hair.nameZh}</span>`;
+      item.addEventListener('click', () => this.onQuickSelectHair(hair));
+      grid.appendChild(item);
+    }
+  }
+
+  private async onQuickSelectHair(hair: HairCatalogItem) {
+    this.setStatus(`正在装备: ${hair.nameZh}...`);
+    try {
+      await this.avatarCustomizer.equipHairDirect(`/models/hairs/${hair.file}`, hair.nameZh);
+      this.setStatus(`已装备: ${hair.nameZh}`);
+      this.refreshList();
+    } catch (err: any) {
+      this.setStatus(`装备失败: ${err.message}`);
+    }
+  }
+
   private onAdjust() {
-    const category = (this.el.querySelector('#acc-category') as HTMLSelectElement).value;
+    // Get the first equipped accessory category for adjustment
+    const equipped = this.accessoryManager.getEquipped();
+    if (equipped.size === 0) return;
+
+    const category = equipped.keys().next().value!;
     const ox = parseFloat((this.el.querySelector('#adj-ox') as HTMLInputElement).value);
     const oy = parseFloat((this.el.querySelector('#adj-oy') as HTMLInputElement).value);
     const oz = parseFloat((this.el.querySelector('#adj-oz') as HTMLInputElement).value);

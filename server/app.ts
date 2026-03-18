@@ -3,6 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import accessoryGenRouter from './routes/accessoryGen';
 import configRouter from './routes/config';
+import avatarRouter from './routes/avatar';
 
 const app = express();
 const PORT = 3001;
@@ -16,6 +17,7 @@ app.use('/models', express.static(path.join(__dirname, '..', 'client', 'public',
 // API 路由
 app.use('/api/accessory-gen', accessoryGenRouter);
 app.use('/api/config', configRouter);
+app.use('/api/avatar', avatarRouter);
 
 app.listen(PORT, () => {
   console.log(`KOL Server running on http://localhost:${PORT}`);

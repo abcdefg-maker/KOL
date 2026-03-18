@@ -4,6 +4,7 @@ import { MainMenu } from './ui/MainMenu';
 import { AvatarLoader } from './avatar/AvatarLoader';
 import { BoneAttacher } from './avatar/BoneAttacher';
 import { AccessoryManager } from './avatar/AccessoryManager';
+import { AvatarCustomizer } from './avatar/AvatarCustomizer';
 import { AvatarCustomizePanel } from './ui/AvatarCustomizePanel';
 import { RoomScene } from './room/RoomScene';
 import { IsometricCamera } from './room/IsometricCamera';
@@ -24,6 +25,7 @@ class App {
   private avatarLoader: AvatarLoader;
   private boneAttacher!: BoneAttacher;
   private accessoryManager!: AccessoryManager;
+  private avatarCustomizer!: AvatarCustomizer;
 
   // 房间系统
   private roomScene!: RoomScene;
@@ -57,6 +59,7 @@ class App {
     await this.avatarLoader.loadModel('/models/base/stickman.glb');
     this.boneAttacher = new BoneAttacher(this.avatarLoader);
     this.accessoryManager = new AccessoryManager(this.boneAttacher, this.eventBus);
+    this.avatarCustomizer = new AvatarCustomizer(this.accessoryManager, this.avatarLoader, this.eventBus);
 
     // 初始化房间系统
     this.roomScene = new RoomScene();
@@ -69,7 +72,7 @@ class App {
 
     // 初始化 UI
     this.mainMenu = new MainMenu(uiRoot, this.eventBus);
-    this.avatarPanel = new AvatarCustomizePanel(uiRoot, this.accessoryManager, this.eventBus);
+    this.avatarPanel = new AvatarCustomizePanel(uiRoot, this.accessoryManager, this.avatarCustomizer, this.eventBus);
     this.furniturePanel = new FurniturePanel(uiRoot, this.furnitureManager, this.furniturePlacer, this.eventBus);
 
     // 监听场景切换

@@ -28,6 +28,8 @@ export class ConfigManager {
   }
 
   getApiKey(provider: string): string | undefined {
+    // 每次读取最新配置，避免手动修改 config.json 后需要重启
+    this.config = this.loadFromFile();
     const val = this.config.apiKeys[provider];
     return val && val.length > 0 ? val : undefined;
   }
