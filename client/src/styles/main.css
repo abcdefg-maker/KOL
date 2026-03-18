@@ -1,0 +1,294 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: clamp(14px, 1.8vw, 20px);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#canvas3d {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#ui-root > * {
+  pointer-events: auto;
+}
+
+/* 主菜单 */
+.main-menu {
+  position: absolute;
+  top: 2vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(4px, 1vw, 12px);
+  z-index: 100;
+}
+
+.main-menu button {
+  padding: clamp(10px, 1.4vh, 14px) clamp(20px, 3vw, 36px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: clamp(6px, 0.8vw, 10px);
+  background: rgba(26, 26, 46, 0.85);
+  color: #e0e0e0;
+  font-size: clamp(14px, 1.6vw, 18px);
+  cursor: pointer;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.main-menu button:hover {
+  background: rgba(60, 60, 100, 0.85);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.main-menu button.active {
+  background: rgba(80, 80, 160, 0.85);
+  border-color: rgba(140, 140, 255, 0.6);
+}
+
+/* 侧边面板 */
+.side-panel {
+  position: absolute;
+  top: clamp(50px, 8vh, 80px);
+  right: clamp(8px, 1.5vw, 20px);
+  width: clamp(240px, 26vw, 380px);
+  max-height: calc(100vh - clamp(60px, 10vh, 100px));
+  background: rgba(26, 26, 46, 0.9);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: clamp(6px, 1vw, 12px);
+  padding: clamp(12px, 1.6vw, 20px);
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+}
+
+.side-panel h3 {
+  font-size: clamp(15px, 1.6vw, 20px);
+  margin-bottom: clamp(6px, 1vh, 12px);
+  color: #fff;
+}
+
+.side-panel label {
+  display: block;
+  font-size: clamp(13px, 1.4vw, 16px);
+  margin-bottom: clamp(2px, 0.4vh, 4px);
+  color: #aaa;
+}
+
+.side-panel select,
+.side-panel input[type="text"],
+.side-panel textarea {
+  width: 100%;
+  padding: clamp(5px, 0.7vw, 8px) clamp(6px, 0.8vw, 10px);
+  margin-bottom: clamp(6px, 1vh, 12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: clamp(4px, 0.5vw, 6px);
+  background: rgba(255,255,255,0.05);
+  color: #e0e0e0;
+  font-size: clamp(13px, 1.4vw, 16px);
+  outline: none;
+}
+
+.side-panel select:focus,
+.side-panel input:focus,
+.side-panel textarea:focus {
+  border-color: rgba(140, 140, 255, 0.5);
+}
+
+.side-panel button {
+  width: 100%;
+  padding: clamp(6px, 0.8vw, 10px);
+  border: none;
+  border-radius: clamp(4px, 0.5vw, 6px);
+  background: #5050a0;
+  color: #fff;
+  font-size: clamp(14px, 1.5vw, 17px);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.side-panel button:hover {
+  background: #6060c0;
+}
+
+.side-panel button:disabled {
+  background: #333;
+  cursor: not-allowed;
+}
+
+/* 滑条 */
+.slider-group {
+  margin-bottom: clamp(4px, 0.6vh, 8px);
+}
+
+.slider-group label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  margin-top: clamp(2px, 0.3vh, 4px);
+}
+
+/* 家具网格 */
+.furniture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(4px, 0.6vw, 8px);
+  margin-top: clamp(6px, 1vh, 12px);
+}
+
+.furniture-item {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: clamp(4px, 0.6vw, 8px);
+  padding: clamp(4px, 0.6vw, 8px);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.furniture-item:hover {
+  border-color: rgba(140, 140, 255, 0.5);
+  background: rgba(255,255,255,0.05);
+}
+
+.furniture-item img {
+  width: 100%;
+  height: clamp(50px, 6vw, 80px);
+  object-fit: contain;
+  margin-bottom: clamp(2px, 0.3vw, 4px);
+}
+
+.furniture-item span {
+  font-size: clamp(12px, 1.2vw, 14px);
+  color: #ccc;
+}
+
+/* 加载屏幕 */
+.loading-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.5s;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-screen h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin-bottom: clamp(12px, 2vh, 20px);
+  color: #fff;
+}
+
+.loading-bar {
+  width: clamp(120px, 16vw, 200px);
+  height: clamp(3px, 0.4vh, 4px);
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: #5050a0;
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* 配件列表 */
+.accessory-list {
+  margin-top: clamp(6px, 1vh, 12px);
+}
+
+.accessory-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(4px, 0.6vw, 8px);
+  margin-bottom: clamp(2px, 0.3vh, 4px);
+  background: rgba(255,255,255,0.03);
+  border-radius: clamp(4px, 0.5vw, 6px);
+}
+
+.accessory-item .name {
+  font-size: clamp(13px, 1.4vw, 16px);
+}
+
+.accessory-item .remove-btn {
+  width: auto;
+  padding: clamp(3px, 0.4vw, 4px) clamp(6px, 0.8vw, 10px);
+  font-size: clamp(12px, 1.2vw, 14px);
+  background: #a05050;
+}
+
+.accessory-item .remove-btn:hover {
+  background: #c06060;
+}
+
+/* 状态提示 */
+.status-toast {
+  position: absolute;
+  bottom: clamp(16px, 3vh, 30px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: clamp(6px, 0.8vw, 10px) clamp(12px, 2vw, 24px);
+  background: rgba(26, 26, 46, 0.9);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: clamp(4px, 0.6vw, 8px);
+  color: #e0e0e0;
+  font-size: clamp(13px, 1.4vw, 16px);
+  backdrop-filter: blur(10px);
+  z-index: 200;
+  transition: opacity 0.3s;
+}
+
+/* 小屏幕适配 */
+@media (max-width: 600px) {
+  .side-panel {
+    right: 4px;
+    left: 4px;
+    width: auto;
+    top: auto;
+    bottom: 0;
+    max-height: 45vh;
+    border-radius: 12px 12px 0 0;
+  }
+}

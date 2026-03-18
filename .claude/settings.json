@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npm init:*)",
+      "Bash(node -e \":*)",
+      "Bash(pkill -f \"vite --host\")",
+      "Bash(find /Users/programmer_mu/Desktop/KOL/client -name *.css -o -name style.ts)",
+      "Bash(git init:*)",
+      "Bash(git branch:*)",
+      "Read(//Users/programmer_mu/Desktop/KOL/**)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ],
+    "additionalDirectories": [
+      "/Users/programmer_mu/Desktop/KOL"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# API Keys
+server/config.json
+
+# 生成的配件模型
+client/public/models/accessories/hair/*.glb
+client/public/models/accessories/clothing/*.glb
+client/public/models/accessories/accessory/*.glb

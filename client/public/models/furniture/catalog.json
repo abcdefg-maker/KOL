@@ -1,0 +1,86 @@
+{
+  "categories": [
+    {
+      "id": "seating",
+      "name": "座椅",
+      "items": []
+    },
+    {
+      "id": "table",
+      "name": "桌子",
+      "items": []
+    },
+    {
+      "id": "lighting",
+      "name": "灯具",
+      "items": []
+    },
+    {
+      "id": "decoration",
+      "name": "装饰",
+      "items": []
+    },
+    {
+      "id": "cars",
+      "name": "汽车",
+      "items": [
+        {
+          "id": "ford_shelby_gr1",
+          "name": "福特 Shelby GR-1",
+          "file": "/models/cars/2005_ford_shelby_gr-1_concept.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        },
+        {
+          "id": "ford_mustang_gt500",
+          "name": "福特 Mustang GT500",
+          "file": "/models/cars/2010_ford_mustang_shelby_gt500_cobra.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        },
+        {
+          "id": "ford_mustang_gt_2015",
+          "name": "福特 Mustang GT 2015",
+          "file": "/models/cars/2015_ford_mustang_gt.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        },
+        {
+          "id": "dodge_challenger_hellcat",
+          "name": "道奇 Challenger Hellcat",
+          "file": "/models/cars/2018_dodge_challenger_srt_hellcat.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        },
+        {
+          "id": "ford_gt_heritage",
+          "name": "福特 GT Heritage",
+          "file": "/models/cars/2018_ford_gt_heritage_edition.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        },
+        {
+          "id": "bac_mono",
+          "name": "BAC Mono",
+          "file": "/models/cars/bac_mono.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        },
+        {
+          "id": "lamborghini_aventador",
+          "name": "兰博基尼 Aventador",
+          "file": "/models/cars/lamborghini_aventador_svj_-_sc20_carbon_edition.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        },
+        {
+          "id": "shelby_cobra_1950",
+          "name": "Shelby Cobra 1950",
+          "file": "/models/cars/shelby-cobra-wwwvecarzcom/source/1950_shelby_cobra.glb",
+          "thumbnail": "",
+          "size": [2, 1, 4]
+        }
+      ]
+    }
+  ]
+}
